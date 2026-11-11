@@ -23,29 +23,32 @@ function AppNavigator() {
   if (loading) return <LoadingIndicator label="Checking your account…" />;
 
   return (
-    <NavigationContainer>
-      <Stack.Navigator screenOptions={{ headerShown: false, animation: 'slide_from_right', contentStyle: { backgroundColor: '#F4F8F4' } }}>
-        {user ? (
-          <Stack.Group>
-            <Stack.Screen name="Dashboard" component={Dashboard} />
-            <Stack.Screen name="History" component={History} />
-            <Stack.Screen name="Scan" component={Scan} />
-            <Stack.Screen name="Statistics" component={Statistics} />
-            <Stack.Screen name="Profile" component={Profile} />
-            <Stack.Screen name="Settings" component={Settings} />
-            <Stack.Screen name="Result" component={Result} />
-          </Stack.Group>
-        ) : (
-          <Stack.Group>
-            <Stack.Screen name="Login" component={Login} />
-            <Stack.Screen name="Register" component={Register} />
-          </Stack.Group>
-        )}
-      </Stack.Navigator>
-    </NavigationContainer>
+    <>
+      <StatusBar barStyle={user ? 'dark-content' : 'light-content'} backgroundColor={user ? '#F4F8F4' : '#071626'} />
+      <NavigationContainer>
+        <Stack.Navigator screenOptions={{ headerShown: false, animation: 'slide_from_right', contentStyle: { backgroundColor: '#F4F8F4' } }}>
+          {user ? (
+            <Stack.Group>
+              <Stack.Screen name="Dashboard" component={Dashboard} />
+              <Stack.Screen name="History" component={History} />
+              <Stack.Screen name="Scan" component={Scan} />
+              <Stack.Screen name="Statistics" component={Statistics} />
+              <Stack.Screen name="Profile" component={Profile} />
+              <Stack.Screen name="Settings" component={Settings} />
+              <Stack.Screen name="Result" component={Result} />
+            </Stack.Group>
+          ) : (
+            <Stack.Group>
+              <Stack.Screen name="Login" component={Login} />
+              <Stack.Screen name="Register" component={Register} />
+            </Stack.Group>
+          )}
+        </Stack.Navigator>
+      </NavigationContainer>
+    </>
   );
 }
 
 export default function App() {
-  return <SafeAreaProvider><StatusBar barStyle="dark-content" backgroundColor="#F4F8F4" /><AuthProvider><AppNavigator /></AuthProvider></SafeAreaProvider>;
+  return <SafeAreaProvider><AuthProvider><AppNavigator /></AuthProvider></SafeAreaProvider>;
 }

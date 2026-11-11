@@ -85,7 +85,11 @@ def predict():
 
       display_label = category_info["label"]
 
-      detected_items.append({"label": display_label, "confidence": conf})
+      detected_items.append({
+          "label": display_label,
+          "confidence": conf,
+          "recommendedBin": category_info["bin"],
+      })
 
       bounding_boxes.append({
           "x1": x1,
